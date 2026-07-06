@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 사주 타로 상담실</title>
+    <link rel="stylesheet" href="saju.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">API 연결 전 화면 MVP</p>
+        <h1>AI 사주 타로 상담실</h1>
+      </div>
+      <button id="showHistory" class="ghost" type="button">상담 기록</button>
+    </header>
+
+    <main class="layout">
+      <section class="input-panel" aria-labelledby="formTitle">
+        <div class="mode-tabs" role="tablist" aria-label="상담 종류">
+          <button class="mode-tab is-active" type="button" data-mode="saju">사주</button>
+          <button class="mode-tab" type="button" data-mode="tarot">타로</button>
+        </div>
+
+        <div class="section-title">
+          <h2 id="formTitle">상담 정보</h2>
+          <p id="formHelp">생년월시와 고민을 입력하면 더미 리포트를 만들어줍니다.</p>
+        </div>
+
+        <form id="sajuForm" class="form consultation-form is-active" data-form="saju">
+          <div class="grid two">
+            <label>
+              이름
+              <input id="name" name="name" type="text" placeholder="예: 홍길동" required />
+            </label>
+            <label>
+              성별/호칭
+              <select id="gender" name="gender">
+                <option value="여성">여성</option>
+                <option value="남성">남성</option>
+                <option value="선택 안 함">선택 안 함</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              생년월일
+              <input id="birthDate" name="birthDate" type="date" required />
+            </label>
+            <label>
+              태어난 시간
+              <select id="birthTime" name="birthTime">
+                <option value="모름">모름</option>
+                <option value="23:30">자시 23:00-00:59</option>
+                <option value="01:30">축시 01:00-02:59</option>
+                <option value="03:30">인시 03:00-04:59</option>
+                <option value="05:30">묘시 05:00-06:59</option>
+                <option value="07:30">진시 07:00-08:59</option>
+                <option value="09:30">사시 09:00-10:59</option>
+                <option value="11:30">오시 11:00-12:59</option>
+                <option value="13:30">미시 13:00-14:59</option>
+                <option value="15:30">신시 15:00-16:59</option>
+                <option value="17:30">유시 17:00-18:59</option>
+                <option value="19:30">술시 19:00-20:59</option>
+                <option value="21:30">해시 21:00-22:59</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="segmented" role="group" aria-label="달력 종류">
+            <label><input type="radio" name="calendarType" value="양력" checked /> 양력</label>
+            <label><input type="radio" name="calendarType" value="음력" /> 음력</label>
+            <label><input id="leapMonth" type="checkbox" name="leapMonth" /> 윤달</label>
+          </div>
+
+          <label>
+            현재 하는 일
+            <input id="currentWork" name="currentWork" type="text" placeholder="예: 웹 개발, 쇼핑몰 운영, 회사원" />
+          </label>
+
+          <label>
+            관심 있는 일
+            <input id="interestWork" name="interestWork" type="text" placeholder="예: AI 앱 개발, 온라인 사업, 프리랜서" />
+          </label>
+
+          <label>
+            상담 주제
+            <select id="topic" name="topic">
+              <option value="돈과 수익">돈과 수익</option>
+              <option value="직업과 적성">직업과 적성</option>
+              <option value="사업 가능성">사업 가능성</option>
+              <option value="당장 실행할 리스트">당장 실행할 리스트</option>
+              <option value="공부하면 좋을 것">공부하면 좋을 것</option>
+              <option value="사이드 프로젝트 추천">사이드 프로젝트 추천</option>
+              <option value="2026년 흐름">2026년 흐름</option>
+              <option value="종합 리포트">종합 리포트</option>
+            </select>
+          </label>
+
+          <label>
+            가장 궁금한 질문
+            <textarea
+              id="mainQuestion"
+              name="mainQuestion"
+              rows="4"
+              placeholder="예: 어떤 일을 해야 돈을 많이 벌 수 있을까?"
+              required
+            ></textarea>
+          </label>
+
+          <button class="primary" type="submit">사주 더미 리포트 보기</button>
+        </form>
+
+        <form id="tarotForm" class="form consultation-form" data-form="tarot">
+          <label>
+            질문
+            <textarea
+              id="tarotQuestion"
+              name="question"
+              rows="4"
+              placeholder="예: 지금 내가 당장 실행해볼 일은 뭐가 좋을까?"
+              required
+            ></textarea>
+          </label>
+
+          <div class="grid two">
+            <label>
+              주제
+              <select id="tarotTopic" name="topic">
+                <option value="돈과 일">돈과 일</option>
+                <option value="적성과 방향">적성과 방향</option>
+                <option value="사업과 사이드 프로젝트">사업과 사이드 프로젝트</option>
+                <option value="공부와 준비">공부와 준비</option>
+                <option value="오늘의 조언">오늘의 조언</option>
+                <option value="인간관계">인간관계</option>
+                <option value="연애">연애</option>
+              </select>
+            </label>
+            <label>
+              스프레드
+              <select id="tarotSpread" name="spread">
+                <option value="3장: 현재 / 장애물 / 조언">3장: 현재 / 장애물 / 조언</option>
+                <option value="1장: 오늘의 조언">1장: 오늘의 조언</option>
+                <option value="5장: 상황 / 나 / 환경 / 흐름 / 조언">5장: 상황 / 나 / 환경 / 흐름 / 조언</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="primary" type="submit">타로 카드 뽑기</button>
+        </form>
+      </section>
+
+      <section class="result-panel" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <strong>아직 상담 결과가 없습니다.</strong>
+          <span>왼쪽 입력값으로 더미 리포트를 만들어 화면 흐름을 확인해보세요.</span>
+        </div>
+
+        <article id="resultCard" class="result-card hidden">
+          <div class="result-head">
+            <div>
+              <p id="resultTopic" class="eyebrow dark">상담 주제</p>
+              <h2 id="resultTitle">상담 리포트</h2>
+            </div>
+            <button id="copyResult" class="ghost dark" type="button">복사</button>
+          </div>
+          <div id="resultContent" class="result-content"></div>
+        </article>
+      </section>
+    </main>
+
+    <aside id="historyDrawer" class="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>최근 상담 기록</h2>
+        <button id="closeHistory" class="icon-button" type="button">×</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <script src="saju.js"></script>
+  </body>
+</html>

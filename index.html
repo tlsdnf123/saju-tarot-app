@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#174ea6" />
+    <title>화물 정산장</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">화물 기사 업무 기록</p>
+        <h1>화물 정산장</h1>
+      </div>
+      <label class="month-picker">
+        <span>정산월</span>
+        <input id="monthInput" type="month" />
+      </label>
+    </header>
+
+    <main>
+      <nav class="tabs" aria-label="주요 화면">
+        <button class="tab is-active" type="button" data-tab="dashboard">요약</button>
+        <button class="tab" type="button" data-tab="trips">운행</button>
+        <button class="tab" type="button" data-tab="expenses">지출</button>
+        <button class="tab" type="button" data-tab="settlement">정산</button>
+      </nav>
+
+      <section id="dashboard" class="panel is-active">
+        <div class="summary-grid">
+          <article class="metric income">
+            <span>총 운임</span>
+            <strong id="totalFare">0원</strong>
+          </article>
+          <article class="metric expense">
+            <span>총 지출</span>
+            <strong id="totalExpense">0원</strong>
+          </article>
+          <article class="metric profit">
+            <span>순수익</span>
+            <strong id="netProfit">0원</strong>
+          </article>
+          <article class="metric pending">
+            <span>미수금</span>
+            <strong id="unpaidFare">0원</strong>
+          </article>
+        </div>
+
+        <div class="quick-actions">
+          <button class="primary" type="button" data-open="trip">운행 추가</button>
+          <button class="secondary" type="button" data-open="expense">지출 추가</button>
+          <button class="secondary" type="button" id="exportCsv">CSV 내보내기</button>
+        </div>
+
+        <div class="section-head">
+          <h2>최근 기록</h2>
+        </div>
+        <div id="recentList" class="record-list"></div>
+      </section>
+
+      <section id="trips" class="panel">
+        <div class="toolbar">
+          <input id="tripSearch" type="search" placeholder="거래처, 출발지, 도착지 검색" />
+          <select id="paymentFilter" aria-label="입금 상태">
+            <option value="all">전체</option>
+            <option value="paid">입금 완료</option>
+            <option value="unpaid">미입금</option>
+          </select>
+          <button class="primary" type="button" data-open="trip">추가</button>
+        </div>
+        <div id="tripList" class="record-list"></div>
+      </section>
+
+      <section id="expenses" class="panel">
+        <div class="toolbar">
+          <select id="expenseFilter" aria-label="지출 종류">
+            <option value="all">전체 지출</option>
+          </select>
+          <button class="primary" type="button" data-open="expense">추가</button>
+        </div>
+        <div id="expenseList" class="record-list"></div>
+      </section>
+
+      <section id="settlement" class="panel">
+        <div class="settlement-table" id="settlementTable"></div>
+      </section>
+    </main>
+
+    <dialog id="tripDialog">
+      <form id="tripForm" method="dialog" class="entry-form">
+        <div class="modal-head">
+          <h2 id="tripDialogTitle">운행 기록</h2>
+          <button class="icon-button" type="button" data-close="trip">×</button>
+        </div>
+        <input type="hidden" id="tripId" />
+        <label>날짜<input id="tripDate" type="date" required /></label>
+        <div class="form-row">
+          <label>출발지<input id="origin" type="text" required /></label>
+          <label>도착지<input id="destination" type="text" required /></label>
+        </div>
+        <label>거래처<input id="client" type="text" /></label>
+        <label>품목<input id="cargo" type="text" /></label>
+        <div class="form-row">
+          <label>운임<input id="fare" type="number" inputmode="numeric" min="0" required /></label>
+          <label>수수료<input id="fee" type="number" inputmode="numeric" min="0" /></label>
+        </div>
+        <label class="check-line">
+          <input id="paid" type="checkbox" />
+          입금 완료
+        </label>
+        <label>메모<textarea id="tripMemo" rows="3"></textarea></label>
+        <button class="primary full" type="submit">저장</button>
+      </form>
+    </dialog>
+
+    <dialog id="expenseDialog">
+      <form id="expenseForm" method="dialog" class="entry-form">
+        <div class="modal-head">
+          <h2 id="expenseDialogTitle">지출 기록</h2>
+          <button class="icon-button" type="button" data-close="expense">×</button>
+        </div>
+        <input type="hidden" id="expenseId" />
+        <label>날짜<input id="expenseDate" type="date" required /></label>
+        <label>종류<select id="expenseType" required></select></label>
+        <label>금액<input id="expenseAmount" type="number" inputmode="numeric" min="0" required /></label>
+        <label>결제 수단<input id="paymentMethod" type="text" placeholder="카드, 현금 등" /></label>
+        <label>메모<textarea id="expenseMemo" rows="3"></textarea></label>
+        <button class="primary full" type="submit">저장</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

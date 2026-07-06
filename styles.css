@@ -1,0 +1,429 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #667085;
+  --line: #d9e2ef;
+  --blue: #174ea6;
+  --blue-soft: #e8f0fe;
+  --green: #127c54;
+  --green-soft: #e8f7ef;
+  --red: #b42318;
+  --red-soft: #fff0ed;
+  --amber: #a15c07;
+  --amber-soft: #fff5df;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 18px clamp(16px, 4vw, 40px);
+  background: #113b7a;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #cfe1ff;
+  font-size: 13px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(24px, 5vw, 34px);
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 0;
+}
+
+.month-picker {
+  display: grid;
+  gap: 6px;
+  min-width: 148px;
+  font-size: 13px;
+  color: #dce9ff;
+}
+
+.month-picker input {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  padding: 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+main {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 14px clamp(12px, 3vw, 28px) 36px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab,
+.primary,
+.secondary,
+.icon-button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.tab {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.tab.is-active {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.is-active {
+  display: block;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.metric span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric strong {
+  display: block;
+  font-size: clamp(20px, 4vw, 28px);
+  line-height: 1.1;
+}
+
+.metric.income strong,
+.metric.profit strong {
+  color: var(--green);
+}
+
+.metric.expense strong {
+  color: var(--red);
+}
+
+.metric.pending strong {
+  color: var(--amber);
+}
+
+.quick-actions,
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.primary,
+.secondary {
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.secondary {
+  background: var(--surface);
+  color: var(--blue);
+  border: 1px solid var(--line);
+}
+
+.full {
+  width: 100%;
+}
+
+.toolbar input,
+.toolbar select,
+.entry-form input,
+.entry-form select,
+.entry-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.toolbar input {
+  flex: 1;
+}
+
+.record-list {
+  display: grid;
+  gap: 8px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 10px;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.record-title {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.record-meta,
+.record-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.record-amount {
+  text-align: right;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.record-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.record-actions button {
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.badge.paid {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.badge.unpaid {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.badge.expense {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.empty {
+  padding: 28px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+dialog {
+  width: min(560px, calc(100% - 24px));
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+}
+
+dialog::backdrop {
+  background: rgba(16, 24, 40, 0.55);
+}
+
+.entry-form {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon-button {
+  width: 44px;
+  background: #eef2f7;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.entry-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.check-line {
+  display: flex !important;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink) !important;
+}
+
+.check-line input {
+  width: 22px;
+  height: 22px;
+}
+
+.settlement-table {
+  display: grid;
+  gap: 10px;
+}
+
+.settlement-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.settlement-row strong {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quick-actions,
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar input {
+    grid-column: 1 / -1;
+  }
+
+  .record {
+    grid-template-columns: 1fr;
+  }
+
+  .record-amount {
+    text-align: left;
+  }
+}
+
+@media (max-width: 440px) {
+  .tabs {
+    gap: 6px;
+  }
+
+  .tab {
+    font-size: 14px;
+  }
+
+  .summary-grid,
+  .quick-actions,
+  .toolbar,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
